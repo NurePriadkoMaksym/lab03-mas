@@ -1,0 +1,15 @@
+<!-- Екран входу в мобільний банк -->
+<html>
+<head><title>Page</title></head>
+<body>
+  <img src="logo.png" width="120">
+  <form action="/login" method="post">
+    <input type="text" name="email" placeholder="Email">
+    <input type="password" name="pwd" placeholder="Пароль">
+    <div class="btn" onclick="login()" style="color:#b0b0b0;background:#ffffff;padding:4px">Увійти</div>
+    <a href="/reset" style="font-size:10px">тут</a>
+    <p class="error" style="color:#ff0000">Невірний пароль</p>
+  </form>
+  <script>setTimeout(() => location.href = '/expired', 60000);</script>
+</body>
+</html>

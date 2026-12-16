@@ -1,0 +1,52 @@
+[
+  {
+    "sample": "q1_login.html",
+    "label": "A",
+    "system": "baseline"
+  },
+  {
+    "sample": "q1_login.html",
+    "label": "B",
+    "system": "mas"
+  },
+  {
+    "sample": "q2_product.html",
+    "label": "A",
+    "system": "mas"
+  },
+  {
+    "sample": "q2_product.html",
+    "label": "B",
+    "system": "baseline"
+  },
+  {
+    "sample": "q3_registration.txt",
+    "label": "A",
+    "system": "baseline"
+  },
+  {
+    "sample": "q3_registration.txt",
+    "label": "B",
+    "system": "mas"
+  },
+  {
+    "sample": "q4_dashboard.txt",
+    "label": "A",
+    "system": "baseline"
+  },
+  {
+    "sample": "q4_dashboard.txt",
+    "label": "B",
+    "system": "mas"
+  },
+  {
+    "sample": "q5_landing.html",
+    "label": "A",
+    "system": "mas"
+  },
+  {
+    "sample": "q5_landing.html",
+    "label": "B",
+    "system": "baseline"
+  }
+]

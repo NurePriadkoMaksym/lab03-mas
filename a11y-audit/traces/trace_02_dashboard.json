@@ -1,0 +1,253 @@
+{
+  "query": "Екран \"Дошка задач\" (канбан) у SPA для команди розробників:\n- Картки задач переміщуються між колонками лише перетягуванням мишею; кнопок \"Перемістити\" чи меню немає.\n- Липкий заголовок висотою 120 px закриває елементи, що отримують фокус при прокручуванні клавіатурою Tab.\n- Модальне вікно \"Нова задача\" відкривається, але фокус лишається на сторінці під ним; закрити можна лише кліком по хрестику (div без role), Esc не працює.\n- Індикатор фокусу прибрано глобально: *:focus { outline: none }.\n- Тости \"Задачу створено\" зникають через 3 секунди, без role=\"status\" або aria-live.\n- Іконки фільтрів 18x18 px розміщено впритул одна до одної.\n- Клавіатурне скорочення \"d\" (одна літера) видаляє вибрану картку; вимкнути або змінити його не можна.\n- Колонки позначені лише кольором заголовка (червоний — блокер, зелений — готово), без тексту.\n",
+  "system": "mas",
+  "model": "gemini-3.1-flash-lite",
+  "status": "approved",
+  "elapsed_s": 22.68,
+  "model_calls": 5,
+  "tokens": {
+    "prompt": 12184,
+    "output": 3963,
+    "total": 16147
+  },
+  "writer_rounds": 1,
+  "format_errors": [],
+  "report": {
+    "screen_title": "Дошка задач (Канбан)",
+    "summary": "Аудит виявив критичні проблеми з доступністю, що роблять використання інтерфейсу неможливим для користувачів клавіатури та допоміжних технологій. Основні недоліки стосуються відсутності фокусу, неможливості взаємодії з елементами без миші та неадекватної семантики модальних вікон. Для досягнення відповідності WCAG 2.2 необхідно терміново впровадити навігацію клавіатурою, семантичні елементи та коректну роботу фокусу.",
+    "violations": [
+      {
+        "criterion": "2.1.1",
+        "criterion_name": "Keyboard",
+        "level": "A",
+        "element": "Task cards",
+        "issue": "Task cards can only be moved via drag-and-drop, making them inaccessible for keyboard users.",
+        "fix": "Implement keyboard-accessible menus or arrow-key controls to move tasks between columns.",
+        "severity": "critical"
+      },
+      {
+        "criterion": "2.4.7",
+        "criterion_name": "Focus Visible",
+        "level": "AA",
+        "element": "Global CSS *:focus",
+        "issue": "The global removal of the focus outline makes it impossible for keyboard users to identify which element has focus.",
+        "fix": "Remove ':focus { outline: none }' or provide a highly visible custom focus style for all interactive elements.",
+        "severity": "critical"
+      },
+      {
+        "criterion": "4.1.2",
+        "criterion_name": "Name, Role, Value",
+        "level": "A",
+        "element": "Close button (div) in modal",
+        "issue": "The close button lacks correct semantics and interactive roles, so assistive technology does not identify it as a button.",
+        "fix": "Replace the div element with a standard HTML button element and provide an accessible name via aria-label.",
+        "severity": "critical"
+      },
+      {
+        "criterion": "2.4.3",
+        "criterion_name": "Focus Order",
+        "level": "A",
+        "element": "Modal dialog",
+        "issue": "The focus remains on the main page content instead of moving into the newly opened modal dialog.",
+        "fix": "Implement a focus trap that moves focus into the modal window upon activation.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "2.1.4",
+        "criterion_name": "Character Key Shortcuts",
+        "level": "A",
+        "element": "Task cards",
+        "issue": "The 'd' character shortcut for deleting tasks cannot be disabled or remapped, risking accidental deletions.",
+        "fix": "Provide a mechanism to turn off or remap the single-character keyboard shortcut.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "1.3.1",
+        "criterion_name": "Info and Relationships",
+        "level": "A",
+        "element": "Toast notifications",
+        "issue": "Toasts lack semantic roles (e.g., aria-live), meaning screen reader users are not notified when they appear.",
+        "fix": "Add role='status' or role='alert' to the toast container.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "1.4.1",
+        "criterion_name": "Use of Color",
+        "level": "A",
+        "element": "Column headers",
+        "issue": "Columns are identified only by color, meaning color is the only visual means of conveying status, which fails for users with color blindness.",
+        "fix": "Add text labels or icons with text alternatives to describe the column status alongside the color coding.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "1.4.10",
+        "criterion_name": "Reflow",
+        "level": "AA",
+        "element": "Sticky header",
+        "issue": "A 120px sticky header overlaps content, potentially hiding focused elements during navigation.",
+        "fix": "Adjust the layout so the sticky header does not overlap the focusable content or ensure padding is applied to the main container.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "3.2.1",
+        "criterion_name": "On Focus",
+        "level": "A",
+        "element": "Sticky header",
+        "issue": "The sticky header obscures elements that receive focus via Tab, making it impossible to see the focused item.",
+        "fix": "Adjust the page layout or add padding to the scrollable container to ensure focused elements remain fully visible.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "3.2.2",
+        "criterion_name": "On Input",
+        "level": "A",
+        "element": "Keyboard shortcut 'd'",
+        "issue": "Deleting an item using a single-key shortcut without a confirmation prompt can lead to accidental data loss.",
+        "fix": "Implement a confirmation mechanism or require a combination of keys (e.g., Ctrl+D) to trigger destructive actions.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "4.1.3",
+        "criterion_name": "Status Messages",
+        "level": "AA",
+        "element": "Status toasts",
+        "issue": "Status messages do not provide programmatic indication of their appearance, so users of screen readers are not alerted.",
+        "fix": "Ensure that notifications are announced via ARIA live regions immediately upon appearance.",
+        "severity": "serious"
+      },
+      {
+        "criterion": "1.4.11",
+        "criterion_name": "Non-text Contrast",
+        "level": "AA",
+        "element": "Filter icons",
+        "issue": "The size (18x18px) and tight proximity of filter icons may result in insufficient contrast or touch targets that are difficult to perceive.",
+        "fix": "Increase the spacing between interactive elements and ensure icons have at least 3:1 contrast ratio against the background.",
+        "severity": "moderate"
+      },
+      {
+        "criterion": "2.5.8",
+        "criterion_name": "Target Size (Minimum)",
+        "level": "AA",
+        "element": "Filter icons",
+        "issue": "Icons are 18x18 px and placed too close together, failing the 24x24 px target size requirement.",
+        "fix": "Increase the target size of the filter icons to at least 24x24 px and add sufficient spacing between them.",
+        "severity": "moderate"
+      },
+      {
+        "criterion": "3.3.1",
+        "criterion_name": "Error Identification",
+        "level": "A",
+        "element": "Status toasts",
+        "issue": "Status messages disappear automatically without being announced to screen readers, leaving users unaware of task creation status.",
+        "fix": "Use aria-live='polite' and role='status' for status notifications and ensure they persist long enough to be read.",
+        "severity": "moderate"
+      }
+    ],
+    "priority_fixes": [
+      "Відновіть видимість фокусу (видаліть outline: none у CSS).",
+      "Реалізуйте клавіатурну навігацію та дії для переміщення карток задач.",
+      "Впровадьте фокус-трап для модального вікна та зробіть його закриття доступним через Esc.",
+      "Виправте семантику кнопок (замініть div на button) для всіх інтерактивних елементів.",
+      "Налаштуйте структуру сторінки, щоб заголовок не перекривав фокусовані елементи."
+    ],
+    "conformance": "fails_A"
+  },
+  "markdown": "# Аудит доступності (WCAG 2.2): Дошка задач (Канбан)\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nАудит виявив критичні проблеми з доступністю, що роблять використання інтерфейсу неможливим для користувачів клавіатури та допоміжних технологій. Основні недоліки стосуються відсутності фокусу, неможливості взаємодії з елементами без миші та неадекватної семантики модальних вікон. Для досягнення відповідності WCAG 2.2 необхідно терміново впровадити навігацію клавіатурою, семантичні елементи та коректну роботу фокусу.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 2.1.1 Keyboard | A | critical | Task cards | Task cards can only be moved via drag-and-drop, making them inaccessible for keyboard users. | Implement keyboard-accessible menus or arrow-key controls to move tasks between columns. |\n| 2 | 2.4.7 Focus Visible | AA | critical | Global CSS *:focus | The global removal of the focus outline makes it impossible for keyboard users to identify which element has focus. | Remove ':focus { outline: none }' or provide a highly visible custom focus style for all interactive elements. |\n| 3 | 4.1.2 Name, Role, Value | A | critical | Close button (div) in modal | The close button lacks correct semantics and interactive roles, so assistive technology does not identify it as a button. | Replace the div element with a standard HTML button element and provide an accessible name via aria-label. |\n| 4 | 2.4.3 Focus Order | A | serious | Modal dialog | The focus remains on the main page content instead of moving into the newly opened modal dialog. | Implement a focus trap that moves focus into the modal window upon activation. |\n| 5 | 2.1.4 Character Key Shortcuts | A | serious | Task cards | The 'd' character shortcut for deleting tasks cannot be disabled or remapped, risking accidental deletions. | Provide a mechanism to turn off or remap the single-character keyboard shortcut. |\n| 6 | 1.3.1 Info and Relationships | A | serious | Toast notifications | Toasts lack semantic roles (e.g., aria-live), meaning screen reader users are not notified when they appear. | Add role='status' or role='alert' to the toast container. |\n| 7 | 1.4.1 Use of Color | A | serious | Column headers | Columns are identified only by color, meaning color is the only visual means of conveying status, which fails for users with color blindness. | Add text labels or icons with text alternatives to describe the column status alongside the color coding. |\n| 8 | 1.4.10 Reflow | AA | serious | Sticky header | A 120px sticky header overlaps content, potentially hiding focused elements during navigation. | Adjust the layout so the sticky header does not overlap the focusable content or ensure padding is applied to the main container. |\n| 9 | 3.2.1 On Focus | A | serious | Sticky header | The sticky header obscures elements that receive focus via Tab, making it impossible to see the focused item. | Adjust the page layout or add padding to the scrollable container to ensure focused elements remain fully visible. |\n| 10 | 3.2.2 On Input | A | serious | Keyboard shortcut 'd' | Deleting an item using a single-key shortcut without a confirmation prompt can lead to accidental data loss. | Implement a confirmation mechanism or require a combination of keys (e.g., Ctrl+D) to trigger destructive actions. |\n| 11 | 4.1.3 Status Messages | AA | serious | Status toasts | Status messages do not provide programmatic indication of their appearance, so users of screen readers are not alerted. | Ensure that notifications are announced via ARIA live regions immediately upon appearance. |\n| 12 | 1.4.11 Non-text Contrast | AA | moderate | Filter icons | The size (18x18px) and tight proximity of filter icons may result in insufficient contrast or touch targets that are difficult to perceive. | Increase the spacing between interactive elements and ensure icons have at least 3:1 contrast ratio against the background. |\n| 13 | 2.5.8 Target Size (Minimum) | AA | moderate | Filter icons | Icons are 18x18 px and placed too close together, failing the 24x24 px target size requirement. | Increase the target size of the filter icons to at least 24x24 px and add sufficient spacing between them. |\n| 14 | 3.3.1 Error Identification | A | moderate | Status toasts | Status messages disappear automatically without being announced to screen readers, leaving users unaware of task creation status. | Use aria-live='polite' and role='status' for status notifications and ensure they persist long enough to be read. |\n\n## Першочергові виправлення\n1. Відновіть видимість фокусу (видаліть outline: none у CSS).\n2. Реалізуйте клавіатурну навігацію та дії для переміщення карток задач.\n3. Впровадьте фокус-трап для модального вікна та зробіть його закриття доступним через Esc.\n4. Виправте семантику кнопок (замініть div на button) для всіх інтерактивних елементів.\n5. Налаштуйте структуру сторінки, щоб заголовок не перекривав фокусовані елементи.",
+  "route": [
+    "validate_request[valid]",
+    "operable_auditor",
+    "perceivable_auditor",
+    "understandable_auditor",
+    "audit_join",
+    "report_writer",
+    "check_report[valid]",
+    "report_critic",
+    "decide[approve]",
+    "build_report"
+  ],
+  "trace": [
+    {
+      "t": 0.01,
+      "node": "validate_request",
+      "path": "a11y_audit@1/validate_request@1",
+      "author": "a11y_audit",
+      "route": "valid",
+      "output": "Екран \"Дошка задач\" (канбан) у SPA для команди розробників:\n- Картки задач переміщуються між колонками лише перетягуванням мишею; кнопок \"Перемістити\" чи меню немає.\n- Липкий заголовок висотою 120 px закриває елементи, що отримують фокус при прокручуванні клавіатурою Tab.\n- Модальне вікно \"Нова зада…"
+    },
+    {
+      "t": 5.08,
+      "node": "operable_auditor",
+      "path": "a11y_audit@1/operable_auditor@1",
+      "author": "operable_auditor",
+      "model_call": true,
+      "tokens": 1709,
+      "output": "{\"principle\": \"operable\", \"violations\": [{\"criterion\": \"2.1.1\", \"criterion_name\": \"Keyboard\", \"level\": \"A\", \"element\": \"Task cards\", \"issue\": \"Task cards can only be moved via drag-and-drop, making them inaccessible for keyboard users.\", \"fix\": \"Implement keyboard-accessible menus or arrow-key contr…"
+    },
+    {
+      "t": 6.65,
+      "node": "perceivable_auditor",
+      "path": "a11y_audit@1/perceivable_auditor@1",
+      "author": "perceivable_auditor",
+      "model_call": true,
+      "tokens": 1572,
+      "output": "{\"principle\": \"perceivable\", \"violations\": [{\"criterion\": \"1.4.1\", \"criterion_name\": \"Use of Color\", \"level\": \"A\", \"element\": \"Column headers\", \"issue\": \"Columns are identified only by color, meaning color is the only visual means of conveying status, which fails for users with color blindness.\", \"f…"
+    },
+    {
+      "t": 13.69,
+      "node": "understandable_auditor",
+      "path": "a11y_audit@1/understandable_auditor@1",
+      "author": "understandable_auditor",
+      "model_call": true,
+      "tokens": 1613,
+      "output": "{\"principle\": \"understandable\", \"violations\": [{\"criterion\": \"3.2.1\", \"criterion_name\": \"On Focus\", \"level\": \"A\", \"element\": \"Sticky header\", \"issue\": \"The sticky header obscures elements that receive focus via Tab, making it impossible to see the focused item.\", \"fix\": \"Adjust the page layout or ad…"
+    },
+    {
+      "t": 13.69,
+      "node": "audit_join",
+      "path": "a11y_audit@1/audit_join@1",
+      "author": "a11y_audit",
+      "output": "{\"operable_auditor\": {\"principle\": \"operable\", \"violations\": [{\"criterion\": \"2.1.1\", \"criterion_name\": \"Keyboard\", \"level\": \"A\", \"element\": \"Task cards\", \"issue\": \"Task cards can only be moved via drag-and-drop, making them inaccessible for keyboard users.\", \"fix\": \"Implement keyboard-accessible men…"
+    },
+    {
+      "t": 18.44,
+      "node": "report_writer",
+      "path": "a11y_audit@1/report_writer@1",
+      "author": "report_writer",
+      "model_call": true,
+      "tokens": 5881,
+      "output": "{\"screen_title\": \"Дошка задач (Канбан)\", \"summary\": \"Аудит виявив критичні проблеми з доступністю, що роблять використання інтерфейсу неможливим для користувачів клавіатури та допоміжних технологій. Основні недоліки стосуються відсутності фокусу, неможливості взаємодії з елементами без миші та неаде…"
+    },
+    {
+      "t": 18.45,
+      "node": "check_report",
+      "path": "a11y_audit@1/check_report@1",
+      "author": "a11y_audit",
+      "route": "valid",
+      "output": "{\"screen_title\": \"Дошка задач (Канбан)\", \"summary\": \"Аудит виявив критичні проблеми з доступністю, що роблять використання інтерфейсу неможливим для користувачів клавіатури та допоміжних технологій. Основні недоліки стосуються відсутності фокусу, неможливості взаємодії з елементами без миші та неаде…"
+    },
+    {
+      "t": 22.67,
+      "node": "report_critic",
+      "path": "a11y_audit@1/report_critic@1",
+      "author": "report_critic",
+      "model_call": true,
+      "tokens": 5372,
+      "output": "{\"verdict\": \"approve\", \"issues\": [], \"score\": 10}"
+    },
+    {
+      "t": 22.67,
+      "node": "decide",
+      "path": "a11y_audit@1/decide@1",
+      "author": "a11y_audit",
+      "route": "approve",
+      "output": "{\"verdict\": \"approve\", \"rounds\": 1}"
+    },
+    {
+      "t": 22.67,
+      "node": "build_report",
+      "path": "a11y_audit@1/build_report@1",
+      "author": "a11y_audit",
+      "output": "{\"status\": \"approved\", \"rounds\": 1, \"report\": {\"screen_title\": \"Дошка задач (Канбан)\", \"summary\": \"Аудит виявив критичні проблеми з доступністю, що роблять використання інтерфейсу неможливим для користувачів клавіатури та допоміжних технологій. Основні недоліки стосуються відсутності фокусу, неможли…"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<!-- Картка товару інтернет-магазину -->
+<html lang="uk">
+<body>
+  <div class="carousel" data-autoplay="3000">  <!-- автопрокрутка без кнопки паузи -->
+    <img src="phone-front.jpg">
+    <img src="phone-back.jpg" alt="image">
+  </div>
+  <h3>Смартфон X12</h3>
+  <span style="color:green">12 999 ₴</span> <span style="color:red">15 999 ₴</span>  <!-- знижка позначена лише кольором -->
+  <div class="sizes">
+    <span class="chip" onclick="pick(64)">64</span><span class="chip" onclick="pick(128)">128</span>
+  </div>  <!-- чіпи 16x16 px, відступ 2 px -->
+  <button><svg class="icon-cart"></svg></button>  <!-- кнопка без текстової назви -->
+  <button aria-label="Обране"><svg class="icon-heart"></svg> До обраного</button>
+  <div class="tooltip" onmouseover="show()">Доставка завтра</div>  <!-- підказка зникає при русі миші до неї -->
+</body>
+</html>

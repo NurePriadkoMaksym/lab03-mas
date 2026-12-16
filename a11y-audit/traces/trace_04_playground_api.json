@@ -1,0 +1,1407 @@
+[
+ {
+  "id": "f755a343-1577-451f-8a06-e621e792e0b8",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "a11y_audit",
+  "actions": {
+   "stateDelta": {
+    "writer_rounds": 0,
+    "revision_request": "",
+    "removed_violations": [],
+    "screen": "<!-- Лендинг онлайн-курсу -->\n<html>\n<head></head>\n<body>\n  <video src=\"promo.mp4\" autoplay loop></video>  <!-- зі звуком, без субтитрів і без елементів керування -->\n  <div class=\"banner blink\">ЗНИЖКА -50%!</div>  <!-- банер блимає 5 разів на секунду -->\n  <div class=\"nav\">\n    <span onclick=\"go('/courses')\">Курси</span> | <span onclick=\"go('/about')\">Про нас</span>\n  </div>\n  <h1>Курс</h1><h4>Програма</h4>\n  <p style=\"color:#999;background:#fff\">Детальніше про програму читайте <a href=\"/program\">тут</a>.</p>\n  <img src=\"price-table.png\">  <!-- таблиця цін як зображення тексту -->\n  <p>При повороті телефону в горизонтальну орієнтацію сторінка показує \"Поверніть пристрій\".</p>\n  <p>Текст має фіксовану ширину контейнера 1200 px; при масштабі 400% з'являється горизонтальна прокрутка.</p>\n</body>\n</html>"
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {},
+   "route": "valid"
+  },
+  "output": "<!-- Лендинг онлайн-курсу -->\n<html>\n<head></head>\n<body>\n  <video src=\"promo.mp4\" autoplay loop></video>  <!-- зі звуком, без субтитрів і без елементів керування -->\n  <div class=\"banner blink\">ЗНИЖКА -50%!</div>  <!-- банер блимає 5 разів на секунду -->\n  <div class=\"nav\">\n    <span onclick=\"go('/courses')\">Курси</span> | <span onclick=\"go('/about')\">Про нас</span>\n  </div>\n  <h1>Курс</h1><h4>Програма</h4>\n  <p style=\"color:#999;background:#fff\">Детальніше про програму читайте <a href=\"/program\">тут</a>.</p>\n  <img src=\"price-table.png\">  <!-- таблиця цін як зображення тексту -->\n  <p>При повороті телефону в горизонтальну орієнтацію сторінка показує \"Поверніть пристрій\".</p>\n  <p>Текст має фіксовану ширину контейнера 1200 px; при масштабі 400% з'являється горизонтальна прокрутка.</p>\n</body>\n</html>",
+  "nodeInfo": {
+   "path": "a11y_audit@1/validate_request@1",
+   "outputFor": [
+    "a11y_audit@1/validate_request@1"
+   ]
+  },
+  "timestamp": 1797426061.1487887
+ },
+ {
+  "modelVersion": "gemini-3.1-flash-lite",
+  "content": {
+   "parts": [
+    {
+     "text": "{\n  \"principle\": \"operable\",\n  \"violations\": [\n    {\n      \"criterion\": \"2.3.1\",\n      \"criterion_name\": \"Three Flashes or Below Threshold\",\n      \"level\": \"A\",\n      \"element\": \".banner\",\n      \"issue\": \"Банер блимає з частотою 5 разів на секунду, що перевищує безпечний поріг і може викликати судоми.\",\n      \"fix\": \"Зупинити анімацію миготіння або знизити її частоту до менше ніж 3 спалахи на секунду.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"2.1.1\",\n      \"criterion_name\": \"Keyboard\",\n      \"level\": \"A\",\n      \"element\": \".nav span\",\n      \"issue\": \"Елементи навігації реалізовані через тег span з onclick, вони не доступні для керування з клавіатури.\",\n      \"fix\": \"Замінити span на теги button або а, та забезпечити фокус через клавішу Tab.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.3.4\",\n      \"criterion_name\": \"Orientation\",\n      \"level\": \"AA\",\n      \"element\": \"Сторінка в цілому\",\n      \"issue\": \"Сторінка примусово обмежує орієнтацію та вимагає повернення пристрою, що заборонено для вебконтенту.\",\n      \"fix\": \"Видалити блокування орієнтації та забезпечити відображення контенту в обох режимах (портрет/ландшафт).\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.4.10\",\n      \"criterion_name\": \"Reflow\",\n      \"level\": \"AA\",\n      \"element\": \"Контейнер 1200px\",\n      \"issue\": \"При масштабуванні 400% контент потребує двовимірного прокручування (горизонтальна смуга прокрутки).\",\n      \"fix\": \"Використовувати гнучкі контейнери або відсоткову ширину, щоб усунути необхідність горизонтального скролу.\",\n      \"severity\": \"serious\"\n    }\n  ],\n  \"passed\": [\n    \"2.4.3\"\n  ],\n  \"notes\": \"Неможливо перевірити критерії 2.4.11 (Focus Not Obscured) та 2.5.8 (Target Size) через відсутність CSS стилів та інформації про розміри клікабельних областей у наданому фрагменті.\"\n}",
+     "thoughtSignature": "ErcBCrQBAVjVB3tY2wFua21ePFymppq1ZiHIIsIwVoBSrKVUR2WUBIuBBCtBak2RZIfjtGykaSV94FHPZ1uF1Ws5AtetHlXtFatOokZbreqinYzTJy21Ly7ySftjTA6JY9SxvmY6_0dNmpRhbEZe0rIOciDd2TH1SBfd38zS1yd8Tgz5oRDCRxPHWVxl9fpFfe74f5vlduwzSPEc3qJaeCQXZXVSiVBUJV5R07YINrWwer2iqIBMS_kw"
+    }
+   ],
+   "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "candidatesTokenCount": 631,
+   "promptTokenCount": 922,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 922
+    }
+   ],
+   "totalTokenCount": 1553
+  },
+  "id": "251920e9-5ea0-4606-a1b1-c456c1f3d5b9",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "operable_auditor",
+  "actions": {
+   "stateDelta": {
+    "operable_findings": {
+     "principle": "operable",
+     "violations": [
+      {
+       "criterion": "2.3.1",
+       "criterion_name": "Three Flashes or Below Threshold",
+       "level": "A",
+       "element": ".banner",
+       "issue": "Банер блимає з частотою 5 разів на секунду, що перевищує безпечний поріг і може викликати судоми.",
+       "fix": "Зупинити анімацію миготіння або знизити її частоту до менше ніж 3 спалахи на секунду.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.1.1",
+       "criterion_name": "Keyboard",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Елементи навігації реалізовані через тег span з onclick, вони не доступні для керування з клавіатури.",
+       "fix": "Замінити span на теги button або а, та забезпечити фокус через клавішу Tab.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "1.3.4",
+       "criterion_name": "Orientation",
+       "level": "AA",
+       "element": "Сторінка в цілому",
+       "issue": "Сторінка примусово обмежує орієнтацію та вимагає повернення пристрою, що заборонено для вебконтенту.",
+       "fix": "Видалити блокування орієнтації та забезпечити відображення контенту в обох режимах (портрет/ландшафт).",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.4.10",
+       "criterion_name": "Reflow",
+       "level": "AA",
+       "element": "Контейнер 1200px",
+       "issue": "При масштабуванні 400% контент потребує двовимірного прокручування (горизонтальна смуга прокрутки).",
+       "fix": "Використовувати гнучкі контейнери або відсоткову ширину, щоб усунути необхідність горизонтального скролу.",
+       "severity": "serious"
+      }
+     ],
+     "passed": [
+      "2.4.3"
+     ],
+     "notes": "Неможливо перевірити критерії 2.4.11 (Focus Not Obscured) та 2.5.8 (Target Size) через відсутність CSS стилів та інформації про розміри клікабельних областей у наданому фрагменті."
+    }
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {}
+  },
+  "output": {
+   "principle": "operable",
+   "violations": [
+    {
+     "criterion": "2.3.1",
+     "criterion_name": "Three Flashes or Below Threshold",
+     "level": "A",
+     "element": ".banner",
+     "issue": "Банер блимає з частотою 5 разів на секунду, що перевищує безпечний поріг і може викликати судоми.",
+     "fix": "Зупинити анімацію миготіння або знизити її частоту до менше ніж 3 спалахи на секунду.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.1.1",
+     "criterion_name": "Keyboard",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Елементи навігації реалізовані через тег span з onclick, вони не доступні для керування з клавіатури.",
+     "fix": "Замінити span на теги button або а, та забезпечити фокус через клавішу Tab.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "1.3.4",
+     "criterion_name": "Orientation",
+     "level": "AA",
+     "element": "Сторінка в цілому",
+     "issue": "Сторінка примусово обмежує орієнтацію та вимагає повернення пристрою, що заборонено для вебконтенту.",
+     "fix": "Видалити блокування орієнтації та забезпечити відображення контенту в обох режимах (портрет/ландшафт).",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.4.10",
+     "criterion_name": "Reflow",
+     "level": "AA",
+     "element": "Контейнер 1200px",
+     "issue": "При масштабуванні 400% контент потребує двовимірного прокручування (горизонтальна смуга прокрутки).",
+     "fix": "Використовувати гнучкі контейнери або відсоткову ширину, щоб усунути необхідність горизонтального скролу.",
+     "severity": "serious"
+    }
+   ],
+   "passed": [
+    "2.4.3"
+   ],
+   "notes": "Неможливо перевірити критерії 2.4.11 (Focus Not Obscured) та 2.5.8 (Target Size) через відсутність CSS стилів та інформації про розміри клікабельних областей у наданому фрагменті."
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/operable_auditor@1",
+   "outputFor": [
+    "a11y_audit@1/operable_auditor@1"
+   ]
+  },
+  "branch": "operable_auditor@1",
+  "timestamp": 1797426063.7887511
+ },
+ {
+  "modelVersion": "gemini-3.1-flash-lite",
+  "content": {
+   "parts": [
+    {
+     "text": "{\n  \"principle\": \"understandable\",\n  \"violations\": [\n    {\n      \"criterion\": \"3.2.2\",\n      \"criterion_name\": \"On Input\",\n      \"level\": \"A\",\n      \"element\": \".nav span\",\n      \"issue\": \"Navigation elements use non-interactive span tags with custom onclick handlers instead of semantic links.\",\n      \"fix\": \"Replace span elements with <a> tags with proper href attributes to ensure predictable navigation behavior.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"4.1.2\",\n      \"criterion_name\": \"Name, Role, Value\",\n      \"level\": \"A\",\n      \"element\": \".nav span\",\n      \"issue\": \"The custom navigation elements do not have a role of 'button' or 'link' and are not focusable by keyboard.\",\n      \"fix\": \"Use button or anchor elements instead of spans or add role='button' and tabindex='0' with keyboard event support.\",\n      \"severity\": \"serious\"\n    }\n  ],\n  \"passed\": [],\n  \"notes\": \"Criteria 3.3.7 and 3.3.8 are not applicable as there are no user input forms or authentication flows provided in the snippet. The flickering banner and lack of scaling are primarily perceivable issues rather than understandable ones.\"\n}",
+     "thoughtSignature": "ErcBCrQBAVjVB3vcxFN1QmYoKxWkfEoNr1yY-O5MU1SlRbQ4FpKqY2yRnQCQK-W0zOJMvvs7TtzCMRVYD_FswXQ5gGTB4pL7jgMYrM8DinNAqyg72abglAcxd7IcKBnJOFnrit2OwroMydv8Lp4a2XHF4h3XRlr90ZRtEDiMcOO09ajRkNOSRgAjUQMJXObgRktIJ-jB1ZBtdCrmODV8lKv7ReqYtnaOegDlvT5-eNvGe9cUGLZqn5eg"
+    }
+   ],
+   "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "candidatesTokenCount": 301,
+   "promptTokenCount": 925,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 925
+    }
+   ],
+   "totalTokenCount": 1226
+  },
+  "id": "4522f33d-79ea-42cb-8373-83981c50d8a6",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "understandable_auditor",
+  "actions": {
+   "stateDelta": {
+    "understandable_findings": {
+     "principle": "understandable",
+     "violations": [
+      {
+       "criterion": "3.2.2",
+       "criterion_name": "On Input",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Navigation elements use non-interactive span tags with custom onclick handlers instead of semantic links.",
+       "fix": "Replace span elements with <a> tags with proper href attributes to ensure predictable navigation behavior.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "4.1.2",
+       "criterion_name": "Name, Role, Value",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "The custom navigation elements do not have a role of 'button' or 'link' and are not focusable by keyboard.",
+       "fix": "Use button or anchor elements instead of spans or add role='button' and tabindex='0' with keyboard event support.",
+       "severity": "serious"
+      }
+     ],
+     "passed": [],
+     "notes": "Criteria 3.3.7 and 3.3.8 are not applicable as there are no user input forms or authentication flows provided in the snippet. The flickering banner and lack of scaling are primarily perceivable issues rather than understandable ones."
+    }
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {}
+  },
+  "output": {
+   "principle": "understandable",
+   "violations": [
+    {
+     "criterion": "3.2.2",
+     "criterion_name": "On Input",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Navigation elements use non-interactive span tags with custom onclick handlers instead of semantic links.",
+     "fix": "Replace span elements with <a> tags with proper href attributes to ensure predictable navigation behavior.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "4.1.2",
+     "criterion_name": "Name, Role, Value",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "The custom navigation elements do not have a role of 'button' or 'link' and are not focusable by keyboard.",
+     "fix": "Use button or anchor elements instead of spans or add role='button' and tabindex='0' with keyboard event support.",
+     "severity": "serious"
+    }
+   ],
+   "passed": [],
+   "notes": "Criteria 3.3.7 and 3.3.8 are not applicable as there are no user input forms or authentication flows provided in the snippet. The flickering banner and lack of scaling are primarily perceivable issues rather than understandable ones."
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/understandable_auditor@1",
+   "outputFor": [
+    "a11y_audit@1/understandable_auditor@1"
+   ]
+  },
+  "branch": "understandable_auditor@1",
+  "timestamp": 1797426063.8388667
+ },
+ {
+  "modelVersion": "gemini-3.1-flash-lite",
+  "content": {
+   "parts": [
+    {
+     "text": "{\n  \"principle\": \"perceivable\",\n  \"violations\": [\n    {\n      \"criterion\": \"1.2.2\",\n      \"criterion_name\": \"Captions (Prerecorded)\",\n      \"level\": \"A\",\n      \"element\": \"video\",\n      \"issue\": \"Відео має звук, але не містить субтитрів для користувачів з вадами слуху.\",\n      \"fix\": \"Додати до відео файл субтитрів (track) у форматі VTT.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"2.2.2\",\n      \"criterion_name\": \"Pause, Stop, Hide\",\n      \"level\": \"A\",\n      \"element\": \"video\",\n      \"issue\": \"Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.\",\n      \"fix\": \"Додати елементи керування для паузи або зупинки відео.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"2.3.1\",\n      \"criterion_name\": \"Three Flashes or Below Threshold\",\n      \"level\": \"A\",\n      \"element\": \".banner\",\n      \"issue\": \"Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.\",\n      \"fix\": \"Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.1.1\",\n      \"criterion_name\": \"Non-text Content\",\n      \"level\": \"A\",\n      \"element\": \"img\",\n      \"issue\": \"Таблиця цін представлена як зображення без текстової альтернативи (alt).\",\n      \"fix\": \"Додати атрибут alt з описом або замінити зображення на HTML-таблицю.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.4.3\",\n      \"criterion_name\": \"Contrast (Minimum)\",\n      \"level\": \"AA\",\n      \"element\": \"p[style]\",\n      \"issue\": \"Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.\",\n      \"fix\": \"Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.4.10\",\n      \"criterion_name\": \"Reflow\",\n      \"level\": \"AA\",\n      \"element\": \"body\",\n      \"issue\": \"При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.\",\n      \"fix\": \"Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.3.4\",\n      \"criterion_name\": \"Orientation\",\n      \"level\": \"AA\",\n      \"element\": \"body\",\n      \"issue\": \"Сторінка примусово обмежує орієнтацію пристрою повідомленням.\",\n      \"fix\": \"Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.\",\n      \"severity\": \"serious\"\n    }\n  ],\n  \"passed\": [\"1.3.1\"],\n  \"notes\": \"Повноцінна перевірка 1.4.4 (Resize text) неможлива без доступу до CSS-стилів, але Reflow (1.4.10) вже вказує на проблему масштабування.\"\n}",
+     "thoughtSignature": "ErYBCrMBAVjVB3vdQE6ZKbJv2lbWr-iL3Oz9sE2A91kh2vmT7d0YxDtJ6lTXM_qirhkEiutf32QYwrjFdOZSAOkDfGDW7wkRbYHwqVtytes1vScSere3pFt0bLgC0BTiihU0727QwJqNCwXzb7HqEN0n93vJP1K8PssJALzEshmXP-2qs3nqNaczDcr_ZRbo0mmvFsSZGH0i4E2buVJUFUUHrvHx_MLsN37AJtlmbOaYqH5YWJqtE1E="
+    }
+   ],
+   "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "candidatesTokenCount": 885,
+   "promptTokenCount": 904,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 904
+    }
+   ],
+   "totalTokenCount": 1789
+  },
+  "id": "c89361e3-d1d1-4deb-9721-812f1dc87545",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "perceivable_auditor",
+  "actions": {
+   "stateDelta": {
+    "perceivable_findings": {
+     "principle": "perceivable",
+     "violations": [
+      {
+       "criterion": "1.2.2",
+       "criterion_name": "Captions (Prerecorded)",
+       "level": "A",
+       "element": "video",
+       "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+       "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.2.2",
+       "criterion_name": "Pause, Stop, Hide",
+       "level": "A",
+       "element": "video",
+       "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+       "fix": "Додати елементи керування для паузи або зупинки відео.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "2.3.1",
+       "criterion_name": "Three Flashes or Below Threshold",
+       "level": "A",
+       "element": ".banner",
+       "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+       "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "1.1.1",
+       "criterion_name": "Non-text Content",
+       "level": "A",
+       "element": "img",
+       "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+       "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.4.3",
+       "criterion_name": "Contrast (Minimum)",
+       "level": "AA",
+       "element": "p[style]",
+       "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+       "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.4.10",
+       "criterion_name": "Reflow",
+       "level": "AA",
+       "element": "body",
+       "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+       "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.3.4",
+       "criterion_name": "Orientation",
+       "level": "AA",
+       "element": "body",
+       "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+       "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+       "severity": "serious"
+      }
+     ],
+     "passed": [
+      "1.3.1"
+     ],
+     "notes": "Повноцінна перевірка 1.4.4 (Resize text) неможлива без доступу до CSS-стилів, але Reflow (1.4.10) вже вказує на проблему масштабування."
+    }
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {}
+  },
+  "output": {
+   "principle": "perceivable",
+   "violations": [
+    {
+     "criterion": "1.2.2",
+     "criterion_name": "Captions (Prerecorded)",
+     "level": "A",
+     "element": "video",
+     "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+     "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.2.2",
+     "criterion_name": "Pause, Stop, Hide",
+     "level": "A",
+     "element": "video",
+     "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+     "fix": "Додати елементи керування для паузи або зупинки відео.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "2.3.1",
+     "criterion_name": "Three Flashes or Below Threshold",
+     "level": "A",
+     "element": ".banner",
+     "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+     "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "1.1.1",
+     "criterion_name": "Non-text Content",
+     "level": "A",
+     "element": "img",
+     "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+     "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.4.3",
+     "criterion_name": "Contrast (Minimum)",
+     "level": "AA",
+     "element": "p[style]",
+     "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+     "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.4.10",
+     "criterion_name": "Reflow",
+     "level": "AA",
+     "element": "body",
+     "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+     "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.3.4",
+     "criterion_name": "Orientation",
+     "level": "AA",
+     "element": "body",
+     "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+     "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+     "severity": "serious"
+    }
+   ],
+   "passed": [
+    "1.3.1"
+   ],
+   "notes": "Повноцінна перевірка 1.4.4 (Resize text) неможлива без доступу до CSS-стилів, але Reflow (1.4.10) вже вказує на проблему масштабування."
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/perceivable_auditor@1",
+   "outputFor": [
+    "a11y_audit@1/perceivable_auditor@1"
+   ]
+  },
+  "branch": "perceivable_auditor@1",
+  "timestamp": 1797426064.4731383
+ },
+ {
+  "id": "f1a7edb7-cde2-4593-ae97-767354c8893d",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "a11y_audit",
+  "actions": {
+   "stateDelta": {},
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {}
+  },
+  "output": {
+   "understandable_auditor": {
+    "principle": "understandable",
+    "violations": [
+     {
+      "criterion": "3.2.2",
+      "criterion_name": "On Input",
+      "level": "A",
+      "element": ".nav span",
+      "issue": "Navigation elements use non-interactive span tags with custom onclick handlers instead of semantic links.",
+      "fix": "Replace span elements with <a> tags with proper href attributes to ensure predictable navigation behavior.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "4.1.2",
+      "criterion_name": "Name, Role, Value",
+      "level": "A",
+      "element": ".nav span",
+      "issue": "The custom navigation elements do not have a role of 'button' or 'link' and are not focusable by keyboard.",
+      "fix": "Use button or anchor elements instead of spans or add role='button' and tabindex='0' with keyboard event support.",
+      "severity": "serious"
+     }
+    ],
+    "passed": [],
+    "notes": "Criteria 3.3.7 and 3.3.8 are not applicable as there are no user input forms or authentication flows provided in the snippet. The flickering banner and lack of scaling are primarily perceivable issues rather than understandable ones."
+   },
+   "perceivable_auditor": {
+    "principle": "perceivable",
+    "violations": [
+     {
+      "criterion": "1.2.2",
+      "criterion_name": "Captions (Prerecorded)",
+      "level": "A",
+      "element": "video",
+      "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+      "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+      "severity": "critical"
+     },
+     {
+      "criterion": "2.2.2",
+      "criterion_name": "Pause, Stop, Hide",
+      "level": "A",
+      "element": "video",
+      "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+      "fix": "Додати елементи керування для паузи або зупинки відео.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "2.3.1",
+      "criterion_name": "Three Flashes or Below Threshold",
+      "level": "A",
+      "element": ".banner",
+      "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+      "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+      "severity": "critical"
+     },
+     {
+      "criterion": "1.1.1",
+      "criterion_name": "Non-text Content",
+      "level": "A",
+      "element": "img",
+      "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+      "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.4.3",
+      "criterion_name": "Contrast (Minimum)",
+      "level": "AA",
+      "element": "p[style]",
+      "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+      "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.4.10",
+      "criterion_name": "Reflow",
+      "level": "AA",
+      "element": "body",
+      "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+      "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.3.4",
+      "criterion_name": "Orientation",
+      "level": "AA",
+      "element": "body",
+      "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+      "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+      "severity": "serious"
+     }
+    ],
+    "passed": [
+     "1.3.1"
+    ],
+    "notes": "Повноцінна перевірка 1.4.4 (Resize text) неможлива без доступу до CSS-стилів, але Reflow (1.4.10) вже вказує на проблему масштабування."
+   },
+   "operable_auditor": {
+    "principle": "operable",
+    "violations": [
+     {
+      "criterion": "2.3.1",
+      "criterion_name": "Three Flashes or Below Threshold",
+      "level": "A",
+      "element": ".banner",
+      "issue": "Банер блимає з частотою 5 разів на секунду, що перевищує безпечний поріг і може викликати судоми.",
+      "fix": "Зупинити анімацію миготіння або знизити її частоту до менше ніж 3 спалахи на секунду.",
+      "severity": "critical"
+     },
+     {
+      "criterion": "2.1.1",
+      "criterion_name": "Keyboard",
+      "level": "A",
+      "element": ".nav span",
+      "issue": "Елементи навігації реалізовані через тег span з onclick, вони не доступні для керування з клавіатури.",
+      "fix": "Замінити span на теги button або а, та забезпечити фокус через клавішу Tab.",
+      "severity": "critical"
+     },
+     {
+      "criterion": "1.3.4",
+      "criterion_name": "Orientation",
+      "level": "AA",
+      "element": "Сторінка в цілому",
+      "issue": "Сторінка примусово обмежує орієнтацію та вимагає повернення пристрою, що заборонено для вебконтенту.",
+      "fix": "Видалити блокування орієнтації та забезпечити відображення контенту в обох режимах (портрет/ландшафт).",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.4.10",
+      "criterion_name": "Reflow",
+      "level": "AA",
+      "element": "Контейнер 1200px",
+      "issue": "При масштабуванні 400% контент потребує двовимірного прокручування (горизонтальна смуга прокрутки).",
+      "fix": "Використовувати гнучкі контейнери або відсоткову ширину, щоб усунути необхідність горизонтального скролу.",
+      "severity": "serious"
+     }
+    ],
+    "passed": [
+     "2.4.3"
+    ],
+    "notes": "Неможливо перевірити критерії 2.4.11 (Focus Not Obscured) та 2.5.8 (Target Size) через відсутність CSS стилів та інформації про розміри клікабельних областей у наданому фрагменті."
+   }
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/audit_join@1",
+   "outputFor": [
+    "a11y_audit@1/audit_join@1"
+   ]
+  },
+  "timestamp": 1797426064.484015
+ },
+ {
+  "modelVersion": "gemini-3.1-flash-lite",
+  "content": {
+   "parts": [
+    {
+     "text": "{\n  \"screen_title\": \"Аудит доступності лендингу онлайн-курсу\",\n  \"summary\": \"На сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.\",\n  \"violations\": [\n    {\n      \"criterion\": \"1.2.2\",\n      \"criterion_name\": \"Captions (Prerecorded)\",\n      \"level\": \"A\",\n      \"element\": \"video\",\n      \"issue\": \"Відео має звук, але не містить субтитрів для користувачів з вадами слуху.\",\n      \"fix\": \"Додати до відео файл субтитрів (track) у форматі VTT.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"2.3.1\",\n      \"criterion_name\": \"Three Flashes or Below Threshold\",\n      \"level\": \"A\",\n      \"element\": \".banner\",\n      \"issue\": \"Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.\",\n      \"fix\": \"Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"2.1.1\",\n      \"criterion_name\": \"Keyboard\",\n      \"level\": \"A\",\n      \"element\": \".nav span\",\n      \"issue\": \"Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури.\",\n      \"fix\": \"Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"2.2.2\",\n      \"criterion_name\": \"Pause, Stop, Hide\",\n      \"level\": \"A\",\n      \"element\": \"video\",\n      \"issue\": \"Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.\",\n      \"fix\": \"Додати елементи керування для паузи або зупинки відео.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.1.1\",\n      \"criterion_name\": \"Non-text Content\",\n      \"level\": \"A\",\n      \"element\": \"img\",\n      \"issue\": \"Таблиця цін представлена як зображення без текстової альтернативи (alt).\",\n      \"fix\": \"Додати атрибут alt з описом або замінити зображення на HTML-таблицю.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.4.3\",\n      \"criterion_name\": \"Contrast (Minimum)\",\n      \"level\": \"AA\",\n      \"element\": \"p[style]\",\n      \"issue\": \"Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.\",\n      \"fix\": \"Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.4.10\",\n      \"criterion_name\": \"Reflow\",\n      \"level\": \"AA\",\n      \"element\": \"body\",\n      \"issue\": \"При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.\",\n      \"fix\": \"Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.3.4\",\n      \"criterion_name\": \"Orientation\",\n      \"level\": \"AA\",\n      \"element\": \"body\",\n      \"issue\": \"Сторінка примусово обмежує орієнтацію пристрою повідомленням.\",\n      \"fix\": \"Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"3.2.2\",\n      \"criterion_name\": \"On Input\",\n      \"level\": \"A\",\n      \"element\": \".nav span\",\n      \"issue\": \"Навігація використовує неінтерактивні елементи span замість семантичних посилань.\",\n      \"fix\": \"Замінити span на посилання <a> з відповідним атрибутом href.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"4.1.2\",\n      \"criterion_name\": \"Name, Role, Value\",\n      \"level\": \"A\",\n      \"element\": \".nav span\",\n      \"issue\": \"Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям.\",\n      \"fix\": \"Використовувати семантичні елементи або додати role='button' та tabindex='0'.\",\n      \"severity\": \"serious\"\n    }\n  ],\n  \"priority_fixes\": [\n    \"Зупинити миготіння банера для уникнення ризику нападів.\",\n    \"Забезпечити доступність навігації з клавіатури через використання button/a.\",\n    \"Додати субтитри до відеоконтенту.\",\n    \"Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.\",\n    \"Прибрати програмне блокування орієнтації екрана.\"\n  ],\n  \"conformance\": \"fails_A\"\n}",
+     "thoughtSignature": "ErcBCrQBAVjVB3thAUjCwBH-CDfC9ueTO5VsBVoHKj8RwatlHt_EDR4IqpNOQso2NRGmVleJtgSAh0kY6zAeWxSI0wv_b1F34KHNgyuUj9GX2BGD_eZwc_JQnj9ftOzL2rNgIUe8mnTeoljlY5BV_FneMgxlqiePhP0k5HmU5lgVsd1xOCgG2MCBFNr0HYzqXChQ22-GSk9ZmAZXDpaISdsE5Cp9UEDogS3LDz7gDJm798BIwJ0sW6z0"
+    }
+   ],
+   "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "candidatesTokenCount": 1398,
+   "promptTokenCount": 3638,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 3638
+    }
+   ],
+   "totalTokenCount": 5036
+  },
+  "id": "8fea6158-0d61-4e74-bc63-ca0d37512e97",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "report_writer",
+  "actions": {
+   "stateDelta": {
+    "draft_report": {
+     "screen_title": "Аудит доступності лендингу онлайн-курсу",
+     "summary": "На сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.",
+     "violations": [
+      {
+       "criterion": "1.2.2",
+       "criterion_name": "Captions (Prerecorded)",
+       "level": "A",
+       "element": "video",
+       "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+       "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.3.1",
+       "criterion_name": "Three Flashes or Below Threshold",
+       "level": "A",
+       "element": ".banner",
+       "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+       "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.1.1",
+       "criterion_name": "Keyboard",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури.",
+       "fix": "Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.2.2",
+       "criterion_name": "Pause, Stop, Hide",
+       "level": "A",
+       "element": "video",
+       "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+       "fix": "Додати елементи керування для паузи або зупинки відео.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.1.1",
+       "criterion_name": "Non-text Content",
+       "level": "A",
+       "element": "img",
+       "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+       "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.4.3",
+       "criterion_name": "Contrast (Minimum)",
+       "level": "AA",
+       "element": "p[style]",
+       "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+       "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.4.10",
+       "criterion_name": "Reflow",
+       "level": "AA",
+       "element": "body",
+       "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+       "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.3.4",
+       "criterion_name": "Orientation",
+       "level": "AA",
+       "element": "body",
+       "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+       "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "3.2.2",
+       "criterion_name": "On Input",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Навігація використовує неінтерактивні елементи span замість семантичних посилань.",
+       "fix": "Замінити span на посилання <a> з відповідним атрибутом href.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "4.1.2",
+       "criterion_name": "Name, Role, Value",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям.",
+       "fix": "Використовувати семантичні елементи або додати role='button' та tabindex='0'.",
+       "severity": "serious"
+      }
+     ],
+     "priority_fixes": [
+      "Зупинити миготіння банера для уникнення ризику нападів.",
+      "Забезпечити доступність навігації з клавіатури через використання button/a.",
+      "Додати субтитри до відеоконтенту.",
+      "Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.",
+      "Прибрати програмне блокування орієнтації екрана."
+     ],
+     "conformance": "fails_A"
+    }
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {}
+  },
+  "output": {
+   "screen_title": "Аудит доступності лендингу онлайн-курсу",
+   "summary": "На сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.",
+   "violations": [
+    {
+     "criterion": "1.2.2",
+     "criterion_name": "Captions (Prerecorded)",
+     "level": "A",
+     "element": "video",
+     "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+     "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.3.1",
+     "criterion_name": "Three Flashes or Below Threshold",
+     "level": "A",
+     "element": ".banner",
+     "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+     "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.1.1",
+     "criterion_name": "Keyboard",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури.",
+     "fix": "Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.2.2",
+     "criterion_name": "Pause, Stop, Hide",
+     "level": "A",
+     "element": "video",
+     "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+     "fix": "Додати елементи керування для паузи або зупинки відео.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.1.1",
+     "criterion_name": "Non-text Content",
+     "level": "A",
+     "element": "img",
+     "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+     "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.4.3",
+     "criterion_name": "Contrast (Minimum)",
+     "level": "AA",
+     "element": "p[style]",
+     "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+     "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.4.10",
+     "criterion_name": "Reflow",
+     "level": "AA",
+     "element": "body",
+     "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+     "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.3.4",
+     "criterion_name": "Orientation",
+     "level": "AA",
+     "element": "body",
+     "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+     "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "3.2.2",
+     "criterion_name": "On Input",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Навігація використовує неінтерактивні елементи span замість семантичних посилань.",
+     "fix": "Замінити span на посилання <a> з відповідним атрибутом href.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "4.1.2",
+     "criterion_name": "Name, Role, Value",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям.",
+     "fix": "Використовувати семантичні елементи або додати role='button' та tabindex='0'.",
+     "severity": "serious"
+    }
+   ],
+   "priority_fixes": [
+    "Зупинити миготіння банера для уникнення ризику нападів.",
+    "Забезпечити доступність навігації з клавіатури через використання button/a.",
+    "Додати субтитри до відеоконтенту.",
+    "Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.",
+    "Прибрати програмне блокування орієнтації екрана."
+   ],
+   "conformance": "fails_A"
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/report_writer@1",
+   "outputFor": [
+    "a11y_audit@1/report_writer@1"
+   ]
+  },
+  "timestamp": 1797426068.7996461
+ },
+ {
+  "id": "56d4743d-5645-4b5b-928e-25c2c433c759",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "a11y_audit",
+  "actions": {
+   "stateDelta": {
+    "writer_rounds": 1,
+    "format_errors": [],
+    "checked_report": {
+     "screen_title": "Аудит доступності лендингу онлайн-курсу",
+     "summary": "На сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.",
+     "violations": [
+      {
+       "criterion": "1.2.2",
+       "criterion_name": "Captions (Prerecorded)",
+       "level": "A",
+       "element": "video",
+       "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+       "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.3.1",
+       "criterion_name": "Three Flashes or Below Threshold",
+       "level": "A",
+       "element": ".banner",
+       "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+       "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.1.1",
+       "criterion_name": "Keyboard",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури.",
+       "fix": "Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab.",
+       "severity": "critical"
+      },
+      {
+       "criterion": "2.2.2",
+       "criterion_name": "Pause, Stop, Hide",
+       "level": "A",
+       "element": "video",
+       "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+       "fix": "Додати елементи керування для паузи або зупинки відео.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.1.1",
+       "criterion_name": "Non-text Content",
+       "level": "A",
+       "element": "img",
+       "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+       "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.4.3",
+       "criterion_name": "Contrast (Minimum)",
+       "level": "AA",
+       "element": "p[style]",
+       "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+       "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.4.10",
+       "criterion_name": "Reflow",
+       "level": "AA",
+       "element": "body",
+       "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+       "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+       "severity": "serious"
+      },
+      {
+       "criterion": "1.3.4",
+       "criterion_name": "Orientation",
+       "level": "AA",
+       "element": "body",
+       "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+       "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "3.2.2",
+       "criterion_name": "On Input",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Навігація використовує неінтерактивні елементи span замість семантичних посилань.",
+       "fix": "Замінити span на посилання <a> з відповідним атрибутом href.",
+       "severity": "serious"
+      },
+      {
+       "criterion": "4.1.2",
+       "criterion_name": "Name, Role, Value",
+       "level": "A",
+       "element": ".nav span",
+       "issue": "Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям.",
+       "fix": "Використовувати семантичні елементи або додати role='button' та tabindex='0'.",
+       "severity": "serious"
+      }
+     ],
+     "priority_fixes": [
+      "Зупинити миготіння банера для уникнення ризику нападів.",
+      "Забезпечити доступність навігації з клавіатури через використання button/a.",
+      "Додати субтитри до відеоконтенту.",
+      "Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.",
+      "Прибрати програмне блокування орієнтації екрана."
+     ],
+     "conformance": "fails_A"
+    }
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {},
+   "route": "valid"
+  },
+  "output": {
+   "screen_title": "Аудит доступності лендингу онлайн-курсу",
+   "summary": "На сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.",
+   "violations": [
+    {
+     "criterion": "1.2.2",
+     "criterion_name": "Captions (Prerecorded)",
+     "level": "A",
+     "element": "video",
+     "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+     "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.3.1",
+     "criterion_name": "Three Flashes or Below Threshold",
+     "level": "A",
+     "element": ".banner",
+     "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+     "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.1.1",
+     "criterion_name": "Keyboard",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури.",
+     "fix": "Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab.",
+     "severity": "critical"
+    },
+    {
+     "criterion": "2.2.2",
+     "criterion_name": "Pause, Stop, Hide",
+     "level": "A",
+     "element": "video",
+     "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+     "fix": "Додати елементи керування для паузи або зупинки відео.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.1.1",
+     "criterion_name": "Non-text Content",
+     "level": "A",
+     "element": "img",
+     "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+     "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.4.3",
+     "criterion_name": "Contrast (Minimum)",
+     "level": "AA",
+     "element": "p[style]",
+     "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+     "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.4.10",
+     "criterion_name": "Reflow",
+     "level": "AA",
+     "element": "body",
+     "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+     "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+     "severity": "serious"
+    },
+    {
+     "criterion": "1.3.4",
+     "criterion_name": "Orientation",
+     "level": "AA",
+     "element": "body",
+     "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+     "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "3.2.2",
+     "criterion_name": "On Input",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Навігація використовує неінтерактивні елементи span замість семантичних посилань.",
+     "fix": "Замінити span на посилання <a> з відповідним атрибутом href.",
+     "severity": "serious"
+    },
+    {
+     "criterion": "4.1.2",
+     "criterion_name": "Name, Role, Value",
+     "level": "A",
+     "element": ".nav span",
+     "issue": "Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям.",
+     "fix": "Використовувати семантичні елементи або додати role='button' та tabindex='0'.",
+     "severity": "serious"
+    }
+   ],
+   "priority_fixes": [
+    "Зупинити миготіння банера для уникнення ризику нападів.",
+    "Забезпечити доступність навігації з клавіатури через використання button/a.",
+    "Додати субтитри до відеоконтенту.",
+    "Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.",
+    "Прибрати програмне блокування орієнтації екрана."
+   ],
+   "conformance": "fails_A"
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/check_report@1",
+   "outputFor": [
+    "a11y_audit@1/check_report@1"
+   ]
+  },
+  "timestamp": 1797426068.8114917
+ },
+ {
+  "modelVersion": "gemini-3.1-flash-lite",
+  "content": {
+   "parts": [
+    {
+     "text": "{\n  \"verdict\": \"approve\",\n  \"issues\": [],\n  \"score\": 10\n}",
+     "thoughtSignature": "ErcBCrQBAVjVB3tcx1f0DdlGFg4tBDgYFHV9o-M7sdR_suISy0f-rl0IE1cDJCr__AWOsn76doLtKjKt6k9vQTkjKngl3uGjbmVUKqWuGU6OLVgZZt3uirEWqybqMJXlw_TP6m44l2SlqOdALxJhveH7w8PoVkeU2TBj0lvr0lmi0VjXVO9hgZuvdqpQucD6JXtGa5M-oZ5Ta6i2ARWnBWpl-tkCg7rBgtURwh54IXK0nh2iXdCeJ-a9"
+    }
+   ],
+   "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "candidatesTokenCount": 26,
+   "promptTokenCount": 4404,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 4404
+    }
+   ],
+   "totalTokenCount": 4430
+  },
+  "id": "824adfd0-3b7e-4cdd-bf7d-d982952112a4",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "report_critic",
+  "actions": {
+   "stateDelta": {
+    "critique": {
+     "verdict": "approve",
+     "issues": [],
+     "score": 10
+    }
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {}
+  },
+  "output": {
+   "verdict": "approve",
+   "issues": [],
+   "score": 10
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/report_critic@1",
+   "outputFor": [
+    "a11y_audit@1/report_critic@1"
+   ]
+  },
+  "timestamp": 1797426069.6674454
+ },
+ {
+  "id": "87da7057-5bba-4e89-a25a-f69bbdb78727",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "a11y_audit",
+  "actions": {
+   "stateDelta": {
+    "critic_issues": [],
+    "final_status": "approved"
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {},
+   "route": "approve"
+  },
+  "output": {
+   "verdict": "approve",
+   "rounds": 1
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/decide@1",
+   "outputFor": [
+    "a11y_audit@1/decide@1"
+   ]
+  },
+  "timestamp": 1797426069.6768007
+ },
+ {
+  "content": {
+   "parts": [
+    {
+     "text": "# Аудит доступності (WCAG 2.2): Аудит доступності лендингу онлайн-курсу\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nНа сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 1.2.2 Captions (Prerecorded) | A | critical | video | Відео має звук, але не містить субтитрів для користувачів з вадами слуху. | Додати до відео файл субтитрів (track) у форматі VTT. |\n| 2 | 2.3.1 Three Flashes or Below Threshold | A | critical | .banner | Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади. | Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду. |\n| 3 | 2.1.1 Keyboard | A | critical | .nav span | Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури. | Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab. |\n| 4 | 2.2.2 Pause, Stop, Hide | A | serious | video | Відео автоматично відтворюється, не має елементів керування для зупинки або паузи. | Додати елементи керування для паузи або зупинки відео. |\n| 5 | 1.1.1 Non-text Content | A | serious | img | Таблиця цін представлена як зображення без текстової альтернативи (alt). | Додати атрибут alt з описом або замінити зображення на HTML-таблицю. |\n| 6 | 1.4.3 Contrast (Minimum) | AA | serious | p[style] | Текст світло-сірого кольору на білому фоні має недостатній контраст для читання. | Змінити колір тексту на більш темний для досягнення контрастності 4.5:1. |\n| 7 | 1.4.10 Reflow | AA | serious | body | При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера. | Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw). |\n| 8 | 1.3.4 Orientation | AA | serious | body | Сторінка примусово обмежує орієнтацію пристрою повідомленням. | Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах. |\n| 9 | 3.2.2 On Input | A | serious | .nav span | Навігація використовує неінтерактивні елементи span замість семантичних посилань. | Замінити span на посилання <a> з відповідним атрибутом href. |\n| 10 | 4.1.2 Name, Role, Value | A | serious | .nav span | Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям. | Використовувати семантичні елементи або додати role='button' та tabindex='0'. |\n\n## Першочергові виправлення\n1. Зупинити миготіння банера для уникнення ризику нападів.\n2. Забезпечити доступність навігації з клавіатури через використання button/a.\n3. Додати субтитри до відеоконтенту.\n4. Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.\n5. Прибрати програмне блокування орієнтації екрана."
+    }
+   ],
+   "role": "user"
+  },
+  "id": "49aa5826-d556-45c4-9461-eb8e0e7613fb",
+  "invocationId": "e-de85febe-74ee-4652-9bcb-8c4f925bb818",
+  "author": "a11y_audit",
+  "actions": {
+   "stateDelta": {
+    "final_report": {
+     "status": "approved",
+     "rounds": 1,
+     "report": {
+      "screen_title": "Аудит доступності лендингу онлайн-курсу",
+      "summary": "На сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.",
+      "violations": [
+       {
+        "criterion": "1.2.2",
+        "criterion_name": "Captions (Prerecorded)",
+        "level": "A",
+        "element": "video",
+        "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+        "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+        "severity": "critical"
+       },
+       {
+        "criterion": "2.3.1",
+        "criterion_name": "Three Flashes or Below Threshold",
+        "level": "A",
+        "element": ".banner",
+        "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+        "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+        "severity": "critical"
+       },
+       {
+        "criterion": "2.1.1",
+        "criterion_name": "Keyboard",
+        "level": "A",
+        "element": ".nav span",
+        "issue": "Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури.",
+        "fix": "Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab.",
+        "severity": "critical"
+       },
+       {
+        "criterion": "2.2.2",
+        "criterion_name": "Pause, Stop, Hide",
+        "level": "A",
+        "element": "video",
+        "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+        "fix": "Додати елементи керування для паузи або зупинки відео.",
+        "severity": "serious"
+       },
+       {
+        "criterion": "1.1.1",
+        "criterion_name": "Non-text Content",
+        "level": "A",
+        "element": "img",
+        "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+        "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+        "severity": "serious"
+       },
+       {
+        "criterion": "1.4.3",
+        "criterion_name": "Contrast (Minimum)",
+        "level": "AA",
+        "element": "p[style]",
+        "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+        "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+        "severity": "serious"
+       },
+       {
+        "criterion": "1.4.10",
+        "criterion_name": "Reflow",
+        "level": "AA",
+        "element": "body",
+        "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+        "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+        "severity": "serious"
+       },
+       {
+        "criterion": "1.3.4",
+        "criterion_name": "Orientation",
+        "level": "AA",
+        "element": "body",
+        "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+        "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+        "severity": "serious"
+       },
+       {
+        "criterion": "3.2.2",
+        "criterion_name": "On Input",
+        "level": "A",
+        "element": ".nav span",
+        "issue": "Навігація використовує неінтерактивні елементи span замість семантичних посилань.",
+        "fix": "Замінити span на посилання <a> з відповідним атрибутом href.",
+        "severity": "serious"
+       },
+       {
+        "criterion": "4.1.2",
+        "criterion_name": "Name, Role, Value",
+        "level": "A",
+        "element": ".nav span",
+        "issue": "Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям.",
+        "fix": "Використовувати семантичні елементи або додати role='button' та tabindex='0'.",
+        "severity": "serious"
+       }
+      ],
+      "priority_fixes": [
+       "Зупинити миготіння банера для уникнення ризику нападів.",
+       "Забезпечити доступність навігації з клавіатури через використання button/a.",
+       "Додати субтитри до відеоконтенту.",
+       "Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.",
+       "Прибрати програмне блокування орієнтації екрана."
+      ],
+      "conformance": "fails_A"
+     },
+     "removed_violations": [],
+     "critic_issues": [],
+     "reasons": [],
+     "markdown": "# Аудит доступності (WCAG 2.2): Аудит доступності лендингу онлайн-курсу\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nНа сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 1.2.2 Captions (Prerecorded) | A | critical | video | Відео має звук, але не містить субтитрів для користувачів з вадами слуху. | Додати до відео файл субтитрів (track) у форматі VTT. |\n| 2 | 2.3.1 Three Flashes or Below Threshold | A | critical | .banner | Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади. | Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду. |\n| 3 | 2.1.1 Keyboard | A | critical | .nav span | Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури. | Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab. |\n| 4 | 2.2.2 Pause, Stop, Hide | A | serious | video | Відео автоматично відтворюється, не має елементів керування для зупинки або паузи. | Додати елементи керування для паузи або зупинки відео. |\n| 5 | 1.1.1 Non-text Content | A | serious | img | Таблиця цін представлена як зображення без текстової альтернативи (alt). | Додати атрибут alt з описом або замінити зображення на HTML-таблицю. |\n| 6 | 1.4.3 Contrast (Minimum) | AA | serious | p[style] | Текст світло-сірого кольору на білому фоні має недостатній контраст для читання. | Змінити колір тексту на більш темний для досягнення контрастності 4.5:1. |\n| 7 | 1.4.10 Reflow | AA | serious | body | При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера. | Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw). |\n| 8 | 1.3.4 Orientation | AA | serious | body | Сторінка примусово обмежує орієнтацію пристрою повідомленням. | Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах. |\n| 9 | 3.2.2 On Input | A | serious | .nav span | Навігація використовує неінтерактивні елементи span замість семантичних посилань. | Замінити span на посилання <a> з відповідним атрибутом href. |\n| 10 | 4.1.2 Name, Role, Value | A | serious | .nav span | Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям. | Використовувати семантичні елементи або додати role='button' та tabindex='0'. |\n\n## Першочергові виправлення\n1. Зупинити миготіння банера для уникнення ризику нападів.\n2. Забезпечити доступність навігації з клавіатури через використання button/a.\n3. Додати субтитри до відеоконтенту.\n4. Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.\n5. Прибрати програмне блокування орієнтації екрана."
+    }
+   },
+   "artifactDelta": {},
+   "requestedAuthConfigs": {},
+   "requestedToolConfirmations": {}
+  },
+  "output": {
+   "status": "approved",
+   "rounds": 1,
+   "report": {
+    "screen_title": "Аудит доступності лендингу онлайн-курсу",
+    "summary": "На сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.",
+    "violations": [
+     {
+      "criterion": "1.2.2",
+      "criterion_name": "Captions (Prerecorded)",
+      "level": "A",
+      "element": "video",
+      "issue": "Відео має звук, але не містить субтитрів для користувачів з вадами слуху.",
+      "fix": "Додати до відео файл субтитрів (track) у форматі VTT.",
+      "severity": "critical"
+     },
+     {
+      "criterion": "2.3.1",
+      "criterion_name": "Three Flashes or Below Threshold",
+      "level": "A",
+      "element": ".banner",
+      "issue": "Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади.",
+      "fix": "Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду.",
+      "severity": "critical"
+     },
+     {
+      "criterion": "2.1.1",
+      "criterion_name": "Keyboard",
+      "level": "A",
+      "element": ".nav span",
+      "issue": "Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури.",
+      "fix": "Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab.",
+      "severity": "critical"
+     },
+     {
+      "criterion": "2.2.2",
+      "criterion_name": "Pause, Stop, Hide",
+      "level": "A",
+      "element": "video",
+      "issue": "Відео автоматично відтворюється, не має елементів керування для зупинки або паузи.",
+      "fix": "Додати елементи керування для паузи або зупинки відео.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.1.1",
+      "criterion_name": "Non-text Content",
+      "level": "A",
+      "element": "img",
+      "issue": "Таблиця цін представлена як зображення без текстової альтернативи (alt).",
+      "fix": "Додати атрибут alt з описом або замінити зображення на HTML-таблицю.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.4.3",
+      "criterion_name": "Contrast (Minimum)",
+      "level": "AA",
+      "element": "p[style]",
+      "issue": "Текст світло-сірого кольору на білому фоні має недостатній контраст для читання.",
+      "fix": "Змінити колір тексту на більш темний для досягнення контрастності 4.5:1.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.4.10",
+      "criterion_name": "Reflow",
+      "level": "AA",
+      "element": "body",
+      "issue": "При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера.",
+      "fix": "Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw).",
+      "severity": "serious"
+     },
+     {
+      "criterion": "1.3.4",
+      "criterion_name": "Orientation",
+      "level": "AA",
+      "element": "body",
+      "issue": "Сторінка примусово обмежує орієнтацію пристрою повідомленням.",
+      "fix": "Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "3.2.2",
+      "criterion_name": "On Input",
+      "level": "A",
+      "element": ".nav span",
+      "issue": "Навігація використовує неінтерактивні елементи span замість семантичних посилань.",
+      "fix": "Замінити span на посилання <a> з відповідним атрибутом href.",
+      "severity": "serious"
+     },
+     {
+      "criterion": "4.1.2",
+      "criterion_name": "Name, Role, Value",
+      "level": "A",
+      "element": ".nav span",
+      "issue": "Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям.",
+      "fix": "Використовувати семантичні елементи або додати role='button' та tabindex='0'.",
+      "severity": "serious"
+     }
+    ],
+    "priority_fixes": [
+     "Зупинити миготіння банера для уникнення ризику нападів.",
+     "Забезпечити доступність навігації з клавіатури через використання button/a.",
+     "Додати субтитри до відеоконтенту.",
+     "Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.",
+     "Прибрати програмне блокування орієнтації екрана."
+    ],
+    "conformance": "fails_A"
+   },
+   "removed_violations": [],
+   "critic_issues": [],
+   "reasons": [],
+   "markdown": "# Аудит доступності (WCAG 2.2): Аудит доступності лендингу онлайн-курсу\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nНа сторінці виявлено критичні порушення доступності, зокрема небезпечну анімацію, відсутність навігації з клавіатури та недоступність відеоконтенту. Багато елементів потребують термінового доопрацювання для відповідності стандартам WCAG 2.2 рівня A та AA. Впровадження вказаних рекомендацій значно покращить інклюзивність лендингу.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 1.2.2 Captions (Prerecorded) | A | critical | video | Відео має звук, але не містить субтитрів для користувачів з вадами слуху. | Додати до відео файл субтитрів (track) у форматі VTT. |\n| 2 | 2.3.1 Three Flashes or Below Threshold | A | critical | .banner | Банер блимає 5 разів на секунду, що перевищує безпечний поріг і може спричинити напади. | Прибрати анімацію блимання або зменшити частоту до 1 спалаху на секунду. |\n| 3 | 2.1.1 Keyboard | A | critical | .nav span | Елементи навігації реалізовані через тег span, вони не доступні для керування з клавіатури. | Замінити span на теги button або <a> та забезпечити фокус через клавішу Tab. |\n| 4 | 2.2.2 Pause, Stop, Hide | A | serious | video | Відео автоматично відтворюється, не має елементів керування для зупинки або паузи. | Додати елементи керування для паузи або зупинки відео. |\n| 5 | 1.1.1 Non-text Content | A | serious | img | Таблиця цін представлена як зображення без текстової альтернативи (alt). | Додати атрибут alt з описом або замінити зображення на HTML-таблицю. |\n| 6 | 1.4.3 Contrast (Minimum) | AA | serious | p[style] | Текст світло-сірого кольору на білому фоні має недостатній контраст для читання. | Змінити колір тексту на більш темний для досягнення контрастності 4.5:1. |\n| 7 | 1.4.10 Reflow | AA | serious | body | При масштабі 400% з'являється горизонтальна прокрутка через фіксовану ширину контейнера. | Видалити фіксовану ширину 1200px та використовувати відносні одиниці (%, vw). |\n| 8 | 1.3.4 Orientation | AA | serious | body | Сторінка примусово обмежує орієнтацію пристрою повідомленням. | Видалити обмеження орієнтації, забезпечити адаптивність контенту в обох режимах. |\n| 9 | 3.2.2 On Input | A | serious | .nav span | Навігація використовує неінтерактивні елементи span замість семантичних посилань. | Замінити span на посилання <a> з відповідним атрибутом href. |\n| 10 | 4.1.2 Name, Role, Value | A | serious | .nav span | Елементи навігації не мають коректної ролі, що заважає допоміжним технологіям. | Використовувати семантичні елементи або додати role='button' та tabindex='0'. |\n\n## Першочергові виправлення\n1. Зупинити миготіння банера для уникнення ризику нападів.\n2. Забезпечити доступність навігації з клавіатури через використання button/a.\n3. Додати субтитри до відеоконтенту.\n4. Видалити фіксовану ширину 1200px для коректного відображення при 400% масштабі.\n5. Прибрати програмне блокування орієнтації екрана."
+  },
+  "nodeInfo": {
+   "path": "a11y_audit@1/build_report@1",
+   "outputFor": [
+    "a11y_audit@1/build_report@1",
+    "a11y_audit@1"
+   ]
+  },
+  "timestamp": 1797426069.6872325
+ }
+]

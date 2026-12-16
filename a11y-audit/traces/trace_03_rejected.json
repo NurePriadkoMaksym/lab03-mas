@@ -1,0 +1,40 @@
+{
+  "query": "Напиши мені вірш про осінь і каву",
+  "system": "mas",
+  "model": "gemini-3.1-flash-lite",
+  "status": "rejected",
+  "elapsed_s": 0.01,
+  "model_calls": 0,
+  "tokens": {
+    "prompt": 0,
+    "output": 0,
+    "total": 0
+  },
+  "writer_rounds": 0,
+  "format_errors": [
+    "немає звіту"
+  ],
+  "report": null,
+  "markdown": "# Запит відхилено\n- Запит закороткий: 33 символів, потрібно щонайменше 40\n- Не схоже на опис екрана: немає HTML-тегів або згадок елементів інтерфейсу",
+  "route": [
+    "validate_request[invalid]",
+    "build_report"
+  ],
+  "trace": [
+    {
+      "t": 0.01,
+      "node": "validate_request",
+      "path": "a11y_audit@1/validate_request@1",
+      "author": "a11y_audit",
+      "route": "invalid",
+      "output": "{\"ok\": false, \"reasons\": [\"Запит закороткий: 33 символів, потрібно щонайменше 40\", \"Не схоже на опис екрана: немає HTML-тегів або згадок елементів інтерфейсу\"]}"
+    },
+    {
+      "t": 0.01,
+      "node": "build_report",
+      "path": "a11y_audit@1/build_report@1",
+      "author": "a11y_audit",
+      "output": "{\"status\": \"rejected\", \"rounds\": 0, \"report\": null, \"removed_violations\": [], \"critic_issues\": [], \"reasons\": [\"Запит закороткий: 33 символів, потрібно щонайменше 40\", \"Не схоже на опис екрана: немає HTML-тегів або згадок елементів інтерфейсу\"], \"markdown\": \"# Запит відхилено\\n- Запит закороткий: 33…"
+    }
+  ]
+}
