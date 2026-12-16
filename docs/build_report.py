@@ -1,6 +1,7 @@
 """Збирає docs/REPORT.docx з docs/REPORT.md (спрощений Markdown: заголовки, абзаци,
 списки, таблиці, блоки коду). Запуск: uv run --with python-docx python docs/build_report.py"""
 import re
+import sys
 from pathlib import Path
 
 from docx import Document
@@ -10,7 +11,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 HERE = Path(__file__).parent
-SRC, OUT = HERE / "REPORT.md", HERE / "REPORT.docx"
+SRC = HERE / "REPORT.md"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "REPORT.docx"
 FONT = "Times New Roman"
 
 
@@ -57,7 +59,7 @@ def title_page(doc):
         para(doc, line, c, False)
     p = para(doc, "", c, False)
     set_font(p.add_run("ЗВІТ"), 16, bold=True)
-    for line in ["з лабораторної роботи №2",
+    for line in ["з лабораторної роботи №3",
                  "з дисципліни «Штучний інтелект у програмній інженерії»", "", "", "", ""]:
         para(doc, line, c, False)
     t = doc.add_table(rows=3, cols=2)
@@ -150,6 +152,13 @@ def main():
             set_font(p.add_run(line[3:]), 14, bold=True)
         elif line.startswith("> СКРІНШОТ:"):
             add_slot(doc, line[len("> СКРІНШОТ:"):].strip())
+        elif line.startswith("<!--"):
+            pass
+        elif m := re.match(r"^!\[[^\]]*\]\(([^)]+)\)", line):
+            p = para(doc, "", WD_ALIGN_PARAGRAPH.CENTER, False)
+            p.add_run().add_picture(str(HERE / m.group(1)), width=Cm(16))
+        elif re.match(r"^Таблиця \d+\.\d+ – ", line):
+            para(doc, line.strip(), WD_ALIGN_PARAGRAPH.LEFT, False)
         elif re.match(r"^Рисунок \d+ – ", line):
             para(doc, line.strip(), WD_ALIGN_PARAGRAPH.CENTER, False, space_after=6)
         elif re.match(r"^\s*(- |\d+\. )", line):

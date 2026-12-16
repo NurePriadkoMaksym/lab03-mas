@@ -126,7 +126,11 @@ async def test_invalid_report_gives_up_after_limit():
     assert len(final["removed_violations"]) == 2
 
 
-@pytest.mark.parametrize("text", ["привіт", "Розкажи анекдот про котів і собак, будь ласка, довгий і смішний"])
+@pytest.mark.parametrize(
+    "text",
+    ["привіт", "Розкажи анекдот про котів і собак, будь ласка, довгий і смішний"],
+    ids=["too_short", "not_a_screen"],
+)
 @pytest.mark.asyncio
 async def test_invalid_request_rejected_without_model_calls(text):
     """Некоректний запит відхиляється детермінованим вузлом, модель не викликається."""

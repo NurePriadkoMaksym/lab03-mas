@@ -1,0 +1,28 @@
+============================= test session starts =============================
+collecting ... collected 23 items
+
+tests/test_workflow.py::test_happy_path PASSED                           [  4%]
+tests/test_workflow.py::test_agents_share_state_through_templates PASSED [  8%]
+tests/test_workflow.py::test_revision_loop PASSED                        [ 13%]
+tests/test_workflow.py::test_loop_limit PASSED                           [ 17%]
+tests/test_workflow.py::test_loop_limit_can_be_changed PASSED            [ 21%]
+tests/test_workflow.py::test_invalid_report_returned_to_author PASSED    [ 26%]
+tests/test_workflow.py::test_invalid_report_gives_up_after_limit PASSED  [ 30%]
+tests/test_workflow.py::test_invalid_request_rejected_without_model_calls[too_short] PASSED [ 34%]
+tests/test_workflow.py::test_invalid_request_rejected_without_model_calls[not_a_screen] PASSED [ 39%]
+tests/test_workflow.py::test_join_waits_for_all_auditors PASSED          [ 43%]
+tests/test_workflow.py::test_workflow_structure PASSED                   [ 47%]
+tests/test_workflow.py::test_baseline_single_call_same_schema PASSED     [ 52%]
+tests/unit/test_nodes.py::test_wcag_catalog PASSED                       [ 56%]
+tests/unit/test_nodes.py::test_criterion_format PASSED                   [ 60%]
+tests/unit/test_nodes.py::test_check_request_accepts_screen PASSED       [ 65%]
+tests/unit/test_nodes.py::test_check_request_rejects PASSED              [ 69%]
+tests/unit/test_nodes.py::test_validate_report_ok PASSED                 [ 73%]
+tests/unit/test_nodes.py::test_validate_report_format_and_unknown PASSED [ 78%]
+tests/unit/test_nodes.py::test_validate_report_unconfirmed_and_level PASSED [ 82%]
+tests/unit/test_nodes.py::test_validate_report_conformance_and_schema PASSED [ 86%]
+tests/unit/test_nodes.py::test_expected_conformance PASSED               [ 91%]
+tests/unit/test_nodes.py::test_decide_route PASSED                       [ 95%]
+tests/unit/test_nodes.py::test_check_route PASSED                        [100%]
+
+============================= 23 passed in 3.62s ==============================
