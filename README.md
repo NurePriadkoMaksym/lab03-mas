@@ -3,27 +3,6 @@
 Лабораторна робота № 3, **варіант 10**: «Аудит доступності екрана (WCAG 2.2)».
 Google ADK 2.x (`google-adk` 2.16.1), графовий `Workflow`, модель Gemini (AI Studio).
 
-## Граф
-
-```mermaid
-flowchart TD
-    S([START]) --> V[validate_request<br/><i>функція</i>]
-    V -- invalid --> B[build_report<br/><i>функція</i>]
-    V -- valid --> P[perceivable_auditor<br/>LLM]
-    V -- valid --> O[operable_auditor<br/>LLM]
-    V -- valid --> U[understandable_auditor<br/>LLM]
-    P --> J{{audit_join<br/>JoinNode}}
-    O --> J
-    U --> J
-    J --> W[report_writer<br/>LLM]
-    W --> C[check_report<br/><i>функція, лічильник</i>]
-    C -- invalid --> W
-    C -- give_up --> B
-    C -- valid --> R[report_critic<br/>LLM]
-    R --> D[decide<br/><i>функція, лічильник</i>]
-    D -- revise --> W
-    D -- approve / stop --> B
-```
 
 Ліміти: `MAX_WRITER_ROUNDS = 3` (спільний для обох циклів), `max_concurrency = 3`.
 
